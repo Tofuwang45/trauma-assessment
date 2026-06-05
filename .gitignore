@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Local artifacts
+out/
+*.wav
+*.mp3
+!tests/fixtures/**
+
+# Build artifacts
+vectors.json
+*.pem
+*.key
+service-account*.json
+gcp-credentials*.json

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="pageTitle">Apoio — demonstração web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="lang-bar">
+        <span id="lang-bar-label" class="lang-bar-label" data-i18n="languageLabel">Idioma</span>
+        <div class="lang-switch" id="lang-switch" role="group" aria-labelledby="lang-bar-label">
+          <button type="button" class="lang-btn active" data-lang="pt-BR" aria-pressed="true">
+            Português
+          </button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">
+            English
+          </button>
+        </div>
+      </div>
+
+      <header class="header">
+        <div class="header-top">
+          <h1 class="org-name" data-i18n="orgName">Canal de Apoio</h1>
+          <span class="demo-badge" data-i18n="demoBadge">Demonstração</span>
+        </div>
+        <p class="ai-disclosure" data-i18n="aiDisclosure">
+          Sou um assistente digital, não uma pessoa. Não substituo terapeuta,
+          médico, advogado ou abrigo — ajudo a entender opções e canais de apoio.
+        </p>
+      </header>
+
+      <p class="privacy-strip" role="status" data-i18n="privacyStrip">
+        Demonstração — nenhum dado é enviado ou armazenado.
+      </p>
+
+      <div class="scenario-bar">
+        <label for="scenario-select" class="scenario-label" data-i18n="scenarioLabel">Cenário</label>
+        <select
+          id="scenario-select"
+          class="scenario-select"
+          data-i18n-aria="scenarioSelectAria"
+          aria-label="Selecionar cenário de demonstração"
+        ></select>
+      </div>
+
+      <div id="crisis-banner" class="crisis-banner hidden" role="alert" aria-live="polite"></div>
+
+      <main id="chat" class="chat" aria-live="polite" data-i18n-aria="chatAria" aria-label="Conversa"></main>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <form id="input-form" class="input-bar" autocomplete="off">
+        <button
+          type="button"
+          id="mic-btn"
+          class="mic-btn"
+          data-i18n-aria="micAria"
+          data-i18n-title="micAria"
+          aria-label="Gravar mensagem de voz"
+          title="Gravar mensagem de voz"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.71V19H9v2h6v-2h-2v-1.29A7 7 0 0 0 19 11h-2z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+        <input
+          type="text"
+          id="text-input"
+          class="text-input"
+          data-i18n-placeholder="placeholderDefault"
+          placeholder="Escreva uma mensagem…"
+          data-i18n-aria="textInputAria"
+          aria-label="Mensagem de texto"
+          maxlength="500"
+        />
+        <button
+          type="submit"
+          class="send-btn"
+          data-i18n="sendBtn"
+          data-i18n-aria="sendAria"
+          aria-label="Enviar mensagem"
+        >
+          Enviar
+        </button>
+      </form>
+
+      <footer class="footer">
+        <p class="footer-title" data-i18n="footerTitle">Linhas de apoio (Brasil)</p>
+        <ul class="hotlines">
+          <li data-i18n="hotline180"><strong>180</strong> — Central da Mulher (24h)</li>
+          <li data-i18n="hotline100"><strong>100</strong> — Disque Direitos Humanos (24h)</li>
+          <li data-i18n="hotline190"><strong>190</strong> — Emergência policial</li>
+          <li data-i18n="hotline192"><strong>192</strong> — SAMU</li>
+        </ul>
+      </footer>
+    </div>
+
+    <script src="app.js?v=2"></script>
+  </body>
+</html>

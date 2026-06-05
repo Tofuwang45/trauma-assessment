@@ -1,0 +1,23 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PORT=8080
+
+# ffmpeg is required for OGG/OPUS <-> WAV transcoding (worker only).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pyproject.toml ./
+COPY src ./src
+COPY rag_corpus ./rag_corpus
+# vectors.json is built outside the image (scripts/build_rag_index.py) and
+# copied in as a build artifact so the embedding API isn't re-hit at boot.
+COPY vectors.json ./vectors.json
+RUN pip install --no-cache-dir .
+
+EXPOSE 8080
+CMD ["sh", "-c", "uvicorn trauma_assessment.worker.main:app --host 0.0.0.0 --port ${PORT}"]

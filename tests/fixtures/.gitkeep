@@ -1,0 +1,3 @@
+Drop a real ``sample_ptbr.ogg`` voice memo here to drive ``scripts/local_simulate.py``.
+The repo does not ship one because audio of real users is sensitive; record
+your own pt-BR sample via WhatsApp on a test number and export it here.
